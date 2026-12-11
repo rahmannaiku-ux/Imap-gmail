@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'ImapMail.zip'
+      - 'ImapMail (1).zip'
       - '.github/workflows/android.yml'
 
 jobs:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Java 17
@@ -22,28 +22,30 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
       - name: Install Android SDK 34
         run: |
           sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Extract project
+      - name: Extract Android project
         run: |
-          unzip -q ImapMail.zip -d .
+          unzip -q "ImapMail (1).zip" -d .
           ls -la ImapMail
+          test -f ImapMail/app/build.gradle.kts
 
       - name: Install Gradle 8.7
         run: |
           wget https://services.gradle.org/distributions/gradle-8.7-bin.zip
           unzip -q gradle-8.7-bin.zip
 
-      - name: Build debug APK
+      - name: Compile Android APK
         run: |
           ./gradle-8.7/bin/gradle \
             -p ImapMail \
             assembleDebug \
+            --no-daemon \
             --stacktrace
 
       - name: Upload APK
@@ -52,3 +54,4 @@ jobs:
           name: ImapMail-debug-APK
           path: ImapMail/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          retention-days: 7
