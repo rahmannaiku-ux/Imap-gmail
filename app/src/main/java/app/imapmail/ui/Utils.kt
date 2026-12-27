@@ -89,7 +89,7 @@ fun groupThreads(headers: List<MailHeader>, enabled: Boolean): List<List<MailHea
     val groups = LinkedHashMap<String, MutableList<MailHeader>>()
     for (h in headers) {
         val subject = normalizeSubject(h.subject)
-        val key = if (subject.isEmpty() || subject == tr("(no subject)")) h.listKey else "${h.accountId}|$subject"
+        val key = if (subject.isEmpty() || subject == "(no subject)") h.listKey else "${h.accountId}|$subject"
         groups.getOrPut(key) { mutableListOf() }.add(h)
     }
     return groups.values.map { it.toList() }
