@@ -1,0 +1,57 @@
+Content-Type: multipart/mixed; boundary="===============1811088365165336755=="
+MIME-Version: 1.0
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Gmail cid + attachment
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <2438685909@example.com>
+
+--===============1811088365165336755==
+Content-Type: multipart/related;
+ boundary="===============4013255140844767727=="
+MIME-Version: 1.0
+
+--===============4013255140844767727==
+Content-Type: multipart/alternative;
+ boundary="===============7624796488666794830=="
+MIME-Version: 1.0
+
+--===============7624796488666794830==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+UGhvdG8=
+
+--===============7624796488666794830==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+PGRpdiBkaXI9Imx0ciI+UGhvdG86PGJyPjxpbWcgc3JjPSJjaWQ6aWlfYWJjMTIzIiBhbHQ9InAu
+cG5nIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCI+PGJyPjwvZGl2Pg==
+
+--===============7624796488666794830==--
+
+--===============4013255140844767727==
+Content-Type: image/png
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-ID: <ii_abc123>
+X-Attachment-Id: ii_abc123
+Content-Disposition: inline; filename="p.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmM
+IQAAAABJRU5ErkJggg==
+
+--===============4013255140844767727==--
+
+--===============1811088365165336755==
+Content-Type: application/pdf
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="report.pdf"
+
+JVBERi0xLjQgZmFrZQ==
+
+--===============1811088365165336755==--

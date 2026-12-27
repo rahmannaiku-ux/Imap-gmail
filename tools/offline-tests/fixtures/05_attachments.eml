@@ -1,0 +1,40 @@
+Content-Type: multipart/mixed; boundary="===============5142090883372973007=="
+MIME-Version: 1.0
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Attachments
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <3243799809@example.com>
+
+--===============5142090883372973007==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+U2VlIGF0dGFjaGVk
+
+--===============5142090883372973007==
+Content-Type: application/pdf
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="a.pdf"
+
+JVBERg==
+
+--===============5142090883372973007==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="notes.txt"
+
+aGVsbG8=
+
+--===============5142090883372973007==
+Content-Type: application/zip
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="z.zip"
+
+UEsDBA==
+
+--===============5142090883372973007==--

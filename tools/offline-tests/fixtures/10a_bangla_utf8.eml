@@ -1,0 +1,30 @@
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: =?utf-8?b?4Kas4Ka+4KaC4Kay4Ka+IOCmrOCmv+Cmt+Cmr+CmvA==?=
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <3099710370@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5656789814247545606=="
+
+--===============5656789814247545606==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+4KaG4Kaq4Kao4Ka+4KaV4KeHIOCmuOCnjeCmrOCmvuCml+CmpOCmriEg4KaP4Kaf4Ka/IOCmj+Cm
+leCmn+CmvyDgpqrgprDgp4DgppXgp43gprfgpr7gpaQNCg==
+
+--===============5656789814247545606==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>=E0=A6=86=E0=A6=AA=E0=A6=A8=E0=A6=BE=E0=A6=95=E0=A7=87 =E0=A6=
+=B8=E0=A7=8D=E0=A6=AC=E0=A6=BE=E0=A6=97=E0=A6=A4=E0=A6=AE! =E0=A6=8F=E0=A6=9F=
+=E0=A6=BF =E0=A6=8F=E0=A6=95=E0=A6=9F=E0=A6=BF <b>=E0=A6=AA=E0=A6=B0=E0=A7=80=
+=E0=A6=95=E0=A7=8D=E0=A6=B7=E0=A6=BE</b>=E0=A5=A4</p><p>=E6=97=A5=E6=9C=AC=E8=
+=AA=9E =C2=B7 =D8=A7=D9=84=D8=B9=D8=B1=D8=A8=D9=8A=D8=A9 =C2=B7 =CE=95=CE=BB=
+=CE=BB=CE=B7=CE=BD=CE=B9=CE=BA=CE=AC =C2=B7 emoji =F0=9F=8E=89</p></body></ht=
+ml>
+
+--===============5656789814247545606==--

@@ -1,0 +1,24 @@
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Hostile
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <4203984360@example.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><head><base href=3D"http://evil.example/"><meta http-equiv=3D"refresh" =
+content=3D"0;url=3Dhttp://evil.example"><script>alert(1)</script></head>
+<body onload=3D"alert(2)"><a href=3D"javascript:alert(3)" onclick=3D"alert(4)=
+">x</a><a href=3D"  JaVa&#x73;cript:alert(5)">y</a>
+<a href=3D"https://ok.example/p?a=3D1&amp;b=3D2" target=3D"_blank">ok</a><a h=
+ref=3D"mailto:me@example.com">mail</a><a href=3D"tel:+8801700000000">tel</a>
+<iframe src=3D"http://evil.example/frame"></iframe><object data=3D"x.swf"></o=
+bject><embed src=3D"x.swf">
+<form action=3D"http://evil.example/post"><input name=3D"q" value=3D"v"><butt=
+on formaction=3D"http://evil.example/2">go</button></form>
+<img src=3D"x" onerror=3D"alert(6)"><svg onload=3D"alert(7)"><script>alert(8)=
+</script></svg>
+<div style=3D"background:url(javascript:alert(9))">z</div><a href=3D"file:///=
+etc/passwd">f</a><a href=3D"intent://x#Intent;end">i</a>
+<noscript><img src=3D"http://track.example/ns.gif"></noscript></body></html>

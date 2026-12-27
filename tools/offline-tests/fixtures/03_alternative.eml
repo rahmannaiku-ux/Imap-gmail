@@ -1,0 +1,23 @@
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Alternative
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <2288243245@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============3020222135279062454=="
+
+--===============3020222135279062454==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Plain version of the message
+
+--===============3020222135279062454==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<div dir="ltr">HTML <i>version</i> of the message</div>
+
+--===============3020222135279062454==--

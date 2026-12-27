@@ -1,0 +1,32 @@
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Fwd: Original
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <3972389085@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5779514783052063847=="
+
+--===============5779514783052063847==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+---------- Forwarded message ---------
+From: Carol <carol@example.net>
+
+Original body
+
+--===============5779514783052063847==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div dir=3D"ltr"><div>FYI</div><br><div class=3D"gmail_quote gmail_quote_cont=
+ainer"><div dir=3D"ltr" class=3D"gmail_attr">---------- Forwarded message ---=
+------<br>From: <strong class=3D"gmail_sendername" dir=3D"auto">Carol</strong=
+> <span dir=3D"auto">&lt;<a href=3D"mailto:carol@example.net">carol@example.n=
+et</a>&gt;</span><br>Date: Sun, Dec 6, 2026<br>Subject: Original<br>To: &lt;a=
+lice@example.com&gt;<br></div><br><br><div dir=3D"ltr">Original body</div>
+</div></div>
+
+--===============5779514783052063847==--

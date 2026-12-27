@@ -1,0 +1,23 @@
+Content-Type: multipart/mixed; boundary="===============1653123831148855193=="
+MIME-Version: 1.0
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: List footer
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <3881691240@example.com>
+
+--===============1653123831148855193==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+TWFpbiBib2R5IHRleHQ=
+
+--===============1653123831148855193==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+LS0gCkxpc3QgZm9vdGVyIHRleHQ=
+
+--===============1653123831148855193==--

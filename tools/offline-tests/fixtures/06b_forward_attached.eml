@@ -1,0 +1,32 @@
+Content-Type: multipart/mixed; boundary="===============1909292903250612559=="
+MIME-Version: 1.0
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Fwd as attachment
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <2296143536@example.com>
+
+--===============1909292903250612559==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+UGxlYXNlIHNlZSB0aGUgZm9yd2FyZGVkIG1lc3NhZ2U=
+
+--===============1909292903250612559==
+Content-Type: message/rfc822
+MIME-Version: 1.0
+Content-Disposition: attachment; filename="Inner message.eml"
+
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Inner message
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <3448862425@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+inner body
+
+--===============1909292903250612559==--

@@ -1,0 +1,26 @@
+Content-Type: multipart/related;
+ boundary="===============6853177515443388493=="
+MIME-Version: 1.0
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Content-Location
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <1010143580@example.com>
+
+--===============6853177515443388493==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PGltZyBzcmM9ImltYWdlcy9iYW5uZXIucG5nIj48L2JvZHk+PC9odG1sPg==
+
+--===============6853177515443388493==
+Content-Type: image/png
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Location: images/banner.png
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmM
+IQAAAABJRU5ErkJggg==
+
+--===============6853177515443388493==--

@@ -1,0 +1,8 @@
+From: a@example.com
+To: b@example.org
+Subject: meta charset
+MIME-Version: 1.0
+Content-Type: text/html
+Content-Transfer-Encoding: 8bit
+
+<html><head><meta charset="windows-1252"></head><body>Naïve café</body></html>

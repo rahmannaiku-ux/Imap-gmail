@@ -1,0 +1,26 @@
+Content-Type: multipart/related;
+ boundary="===============3808863443785828978=="
+MIME-Version: 1.0
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: cid case and encoding
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <2895940200@example.com>
+
+--===============3808863443785828978==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PGltZyBzcmM9IkNJRDpJbWFnZSU0MEhvc3QiPjwvYm9keT48L2h0bWw+
+
+--===============3808863443785828978==
+Content-Type: image/png
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-ID: <image@host>
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmM
+IQAAAABJRU5ErkJggg==
+
+--===============3808863443785828978==--

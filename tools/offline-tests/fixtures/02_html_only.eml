@@ -1,0 +1,11 @@
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: HTML only
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <255153515@example.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><head><style>p{color:#333}</style></head><body><p style=3D"margin:0">He=
+llo <b>world</b></p></body></html>

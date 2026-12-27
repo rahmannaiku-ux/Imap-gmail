@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_bg">#FFFFFFFF</color>
+    <color name="widget_text">#FF1C1B1F</color>
+    <color name="widget_text_secondary">#FF605D66</color>
+
+    <!-- Patronora brand palette -->
+    <color name="brand_emerald">#FF0B1F1A</color>
+    <color name="brand_ivory">#FFF8F6F1</color>
+    <color name="brand_teal">#FF1F6B5B</color>
+</resources>

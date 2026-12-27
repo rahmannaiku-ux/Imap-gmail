@@ -1,62 +1,74 @@
-
 name: Build Android APK
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'ImapMail (1).zip'
-      - '.github/workflows/android.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    env:
+      SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+      SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+      RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+      UPDATE_REPO: ${{ vars.UPDATE_REPO }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
 
-      - name: Accept Android SDK licenses
-        run: |
-          yes | sdkmanager --licenses
-
       - name: Install Android SDK 34
         run: |
+          yes | sdkmanager --licenses > /dev/null
           sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Extract project
+      - name: Offline tests
         run: |
-          unzip -q "ImapMail (1).zip" -d .
-          test -f ImapMail/app/build.gradle.kts
+          curl -sSLfo kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v1.9.25/kotlin-compiler-1.9.25.zip
+          unzip -q kotlinc.zip -d "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/libs"
+          M=https://repo1.maven.org/maven2
+          curl -sSLfo "$RUNNER_TEMP/libs/javax.mail.jar" $M/com/sun/mail/javax.mail/1.6.2/javax.mail-1.6.2.jar
+          curl -sSLfo "$RUNNER_TEMP/libs/javax.activation.jar" $M/com/sun/activation/javax.activation/1.2.0/javax.activation-1.2.0.jar
+          curl -sSLfo "$RUNNER_TEMP/libs/json.jar" $M/org/json/json/20240303/json-20240303.jar
+          KOTLINC="$RUNNER_TEMP/kotlinc/bin/kotlinc" LIBS="$RUNNER_TEMP/libs" bash tools/offline-tests/run.sh
 
-      - name: Install Gradle 8.7
+      - name: Prepare signing key
+        if: env.SIGNING_KEYSTORE_BASE64 != '' && github.ref == 'refs/heads/main'
         run: |
-          wget https://services.gradle.org/distributions/gradle-8.7-bin.zip
-          unzip -q gradle-8.7-bin.zip
+          echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
 
-      - name: Build debug APK
+      - name: Build APK
         run: |
-          ./gradle-8.7/bin/gradle \
-            -p ImapMail \
-            assembleDebug \
-            --no-daemon \
-            --stacktrace
+          export VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))
+          echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
+          TASK=assembleDebug
+          if [ -n "$SIGNING_KEYSTORE_PATH" ]; then TASK=assembleRelease; fi
+          chmod +x gradlew
+          ./gradlew $TASK --no-daemon --stacktrace
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: ImapMail-debug-APK
-          path: ImapMail/app/build/outputs/apk/debug/*.apk
+          name: ImapMail-APK
+          path: app/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 7
+
+      - name: Publish update
+        if: env.SIGNING_KEYSTORE_PATH != '' && env.RELEASE_TOKEN != '' && env.UPDATE_REPO != ''
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          gh release create "v$VERSION_CODE" app/build/outputs/apk/release/*.apk \
+            --repo "$UPDATE_REPO" --title "Patronora mail build $VERSION_CODE" --notes "Update"

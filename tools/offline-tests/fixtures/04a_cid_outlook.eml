@@ -1,0 +1,42 @@
+Content-Type: multipart/related;
+ boundary="===============4858883134202111478=="
+MIME-Version: 1.0
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Outlook inline image
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <1632868300@example.com>
+
+--===============4858883134202111478==
+Content-Type: multipart/alternative;
+ boundary="===============2402719610281655445=="
+MIME-Version: 1.0
+
+--===============2402719610281655445==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+TG9nbyBiZWxvdw==
+
+--===============2402719610281655445==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PHA+TG9nbyBiZWxvdzwvcD48aW1nIHNyYz0iY2lkOmxvZ28wMDFAMDFEOS5B
+QUFBIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQwIiBhbHQ9IkxvZ28iPjwvYm9keT48L2h0bWw+
+
+--===============2402719610281655445==--
+
+--===============4858883134202111478==
+Content-Type: image/png
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-ID: <logo001@01D9.AAAA>
+Content-Disposition: inline; filename="image001.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmM
+IQAAAABJRU5ErkJggg==
+
+--===============4858883134202111478==--

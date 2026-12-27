@@ -1,0 +1,13 @@
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Preheader
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <2081466645@example.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><head><style>.x{color:red}</style><title>T</title></head><body><div sty=
+le=3D"display:none;max-height:0">PREHEADER SECRET</div><p>Visible &amp; <a hr=
+ef=3D"https://e.example">link</a></p><ul><li>One</li><li>Two</li></ul><table>=
+<tr><td>A</td><td>B</td></tr></table></body></html>

@@ -1,0 +1,31 @@
+Content-Type: multipart/mixed; boundary="===============6915903120864716670=="
+MIME-Version: 1.0
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Apple mixed layout
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <1261939536@example.com>
+
+--===============6915903120864716670==
+Content-Type: text/html; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=us-ascii"></head><body style="word-wrap:break-word"><div>First paragraph</div><div><br></div></body></html>
+--===============6915903120864716670==
+Content-Type: image/png
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline; filename="IMG_0001.png"
+Content-ID: <apple-img-1>
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmM
+IQAAAABJRU5ErkJggg==
+
+--===============6915903120864716670==
+Content-Type: text/html; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=us-ascii"></head><body style="word-wrap:break-word"><div>Second paragraph</div></body></html>
+--===============6915903120864716670==--

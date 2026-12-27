@@ -1,0 +1,33 @@
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: Re: Re: Re: thread
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+Message-ID: <2713242685@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============3509407378420954016=="
+
+--===============3509407378420954016==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+reply 3
+
+> reply 2
+> > reply 1
+> > > original
+
+--===============3509407378420954016==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div dir=3D"ltr">reply 3<br><br><div class=3D"gmail_quote"><div dir=3D"ltr" c=
+lass=3D"gmail_attr">On Sun, B wrote:<br></div><blockquote class=3D"gmail_quot=
+e" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);p=
+adding-left:1ex">reply 2<br><div class=3D"gmail_quote"><blockquote class=3D"g=
+mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,2=
+04,204);padding-left:1ex">reply 1<blockquote type=3D"cite">original (apple st=
+yle, no inline style)</blockquote></blockquote></div></blockquote></div></div>
+
+--===============3509407378420954016==--
