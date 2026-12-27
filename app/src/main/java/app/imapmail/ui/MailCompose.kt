@@ -325,7 +325,7 @@ internal fun MailViewModel.openDraft(h: MailHeader) {
                 cc = m.cc.joinToString(", "),
                 bcc = m.bcc.joinToString(", "),
                 showBcc = m.bcc.isNotEmpty(),
-                subject = if (m.header.subject == tr("(no subject)")) "" else m.header.subject,
+                subject = if (m.header.subject == "(no subject)") "" else m.header.subject,
                 body = plainBody(m),
                 attachments = files,
                 inReplyTo = m.inReplyTo,
