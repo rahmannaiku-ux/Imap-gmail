@@ -21,6 +21,8 @@ One-time setup (without it, GitHub Actions still builds a debug APK):
 
 1. Make a signing key and keep a backup. If it is lost, installed apps can no longer be updated.
    `keytool -genkeypair -keystore release.keystore -alias patronora -keyalg RSA -keysize 4096 -validity 10000`
+   If this repository is **public**, add only `SIGNING_KEYSTORE_BASE64` and `SIGNING_PASSWORD` from step 3:
+   releases are published here, and step 2, `RELEASE_TOKEN` and `UPDATE_REPO` are not needed.
 2. Create a public repository that will hold only released APKs.
 3. In this repository's Actions settings add the secrets `SIGNING_KEYSTORE_BASE64` (`base64 -w0 release.keystore`),
    `SIGNING_PASSWORD` and `RELEASE_TOKEN` (fine-grained token, Contents read and write on the public repository only),

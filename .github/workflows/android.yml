@@ -5,7 +5,7 @@ on:
   push:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -13,8 +13,9 @@ jobs:
     env:
       SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
       SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-      RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-      UPDATE_REPO: ${{ vars.UPDATE_REPO }}
+      # A public repository publishes to itself; a private one needs a separate public repository and token.
+      RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN || (!github.event.repository.private && github.token) || '' }}
+      UPDATE_REPO: ${{ vars.UPDATE_REPO || (!github.event.repository.private && github.repository) || '' }}
       GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +70,7 @@ jobs:
       - name: Publish update
         if: env.SIGNING_KEYSTORE_PATH != '' && env.RELEASE_TOKEN != '' && env.UPDATE_REPO != ''
         env:
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          GH_TOKEN: ${{ env.RELEASE_TOKEN }}
         run: |
           gh release create "v$VERSION_CODE" app/build/outputs/apk/release/*.apk \
             --repo "$UPDATE_REPO" --title "Patronora mail build $VERSION_CODE" --notes "Update"
