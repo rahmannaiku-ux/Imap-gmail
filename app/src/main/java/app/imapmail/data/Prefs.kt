@@ -72,7 +72,7 @@ class Prefs private constructor(ctx: Context) {
         .put("id", a.id).put("email", a.email).put("password", a.password)
         .put("imapHost", a.imapHost).put("imapPort", a.imapPort)
         .put("smtpHost", a.smtpHost).put("smtpPort", a.smtpPort)
-        .put("signature", a.signature).put("notify", a.notify)
+        .put("signature", a.signature).put("notify", a.notify).put("oauth", a.oauth)
 
     private fun accountFrom(o: JSONObject) = Account(
         id = o.getString("id"),
@@ -84,6 +84,7 @@ class Prefs private constructor(ctx: Context) {
         smtpPort = o.optInt("smtpPort", 465),
         signature = o.optString("signature", ""),
         notify = o.optBoolean("notify", true),
+        oauth = o.optBoolean("oauth", false),
     )
 
     // ----------------------------------------------------------------- settings

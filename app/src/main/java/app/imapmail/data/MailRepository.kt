@@ -441,6 +441,7 @@ class MailRepository(val account: Account) {
             put("mail.smtp.host", a.smtpHost)
             put("mail.smtp.port", a.smtpPort.toString())
             put("mail.smtp.auth", "true")
+            if (a.oauth) put("mail.smtp.auth.mechanisms", "XOAUTH2")
             // Refuse a certificate that was issued for a different server.
             put("mail.smtp.ssl.checkserveridentity", "true")
             put("mail.smtp.connectiontimeout", "15000")
@@ -454,7 +455,7 @@ class MailRepository(val account: Account) {
             }
         }
         return Session.getInstance(props, object : Authenticator() {
-            override fun getPasswordAuthentication() = PasswordAuthentication(a.email, a.password)
+            override fun getPasswordAuthentication() = PasswordAuthentication(a.email, OAuthTokens.secret(a))
         })
     }
 
@@ -485,6 +486,7 @@ class MailRepository(val account: Account) {
         fun imapProps(a: Account, idle: Boolean = false) = Properties().apply {
             put("mail.store.protocol", "imaps")
             put("mail.imaps.host", a.imapHost)
+            if (a.oauth) put("mail.imaps.auth.mechanisms", "XOAUTH2")
             put("mail.imaps.port", a.imapPort.toString())
             put("mail.imaps.ssl.enable", "true")
             put("mail.imaps.ssl.checkserveridentity", "true")
@@ -500,7 +502,7 @@ class MailRepository(val account: Account) {
 
         fun newStore(a: Account, idle: Boolean = false): Store {
             val s = Session.getInstance(imapProps(a, idle)).getStore("imaps")
-            s.connect(a.imapHost, a.imapPort, a.email, a.password)
+            s.connect(a.imapHost, a.imapPort, a.email, OAuthTokens.secret(a))
             return s
         }
     }

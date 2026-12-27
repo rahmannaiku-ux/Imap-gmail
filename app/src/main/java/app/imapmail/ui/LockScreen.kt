@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.layout.Arrangement
@@ -39,7 +40,7 @@ object Biometric {
             },
         )
         val info = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Unlock Patronora mail")
+            .setTitle(tr("Unlock Patronora mail"))
             .setAllowedAuthenticators(AUTHENTICATORS)
             .build()
         prompt.authenticate(info)
@@ -72,6 +73,6 @@ fun LockScreen(onUnlock: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),
         )
-        Button(onClick = { prompt() }, modifier = Modifier.padding(top = 24.dp)) { Text("Unlock") }
+        Button(onClick = { prompt() }, modifier = Modifier.padding(top = 24.dp)) { Text(tr("Unlock")) }
     }
 }

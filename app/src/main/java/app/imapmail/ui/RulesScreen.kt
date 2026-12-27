@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,9 +48,9 @@ import java.util.UUID
 
 private fun describe(rule: Rule, accountEmail: String?): String {
     val field = when (rule.field) {
-        RuleField.FROM -> "From"
-        RuleField.TO -> "To"
-        RuleField.SUBJECT -> "Subject"
+        RuleField.FROM -> tr("From")
+        RuleField.TO -> tr("To")
+        RuleField.SUBJECT -> tr("Subject")
     }
     val action = when (rule.action) {
         RuleAction.MOVE -> "move to ${rule.target.ifBlank { "…" }}"
@@ -81,9 +82,9 @@ fun RulesScreen(state: UiState, vm: MailViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Mail rules") },
+                title = { Text(tr("Mail rules")) },
                 navigationIcon = {
-                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) }
                 },
             )
         },
@@ -91,13 +92,13 @@ fun RulesScreen(state: UiState, vm: MailViewModel) {
             ExtendedFloatingActionButton(
                 onClick = { editing = Rule(id = UUID.randomUUID().toString()) },
                 icon = { Icon(Icons.Default.Add, null) },
-                text = { Text("Add rule") },
+                text = { Text(tr("Add rule")) },
             )
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             Text(
-                "Rules run on new mail when background checks are on. You can also run them on your Inbox now.",
+                tr("Rules run on new mail when background checks are on. You can also run them on your Inbox now."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -106,12 +107,12 @@ fun RulesScreen(state: UiState, vm: MailViewModel) {
                 onClick = vm::applyRulesNow,
                 modifier = Modifier.padding(horizontal = 16.dp),
                 enabled = state.settings.rules.any { it.enabled },
-            ) { Text("Apply to Inbox now") }
+            ) { Text(tr("Apply to Inbox now")) }
 
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (state.settings.rules.isEmpty()) {
                     Text(
-                        "No rules yet.",
+                        tr("No rules yet."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.align(Alignment.Center),
                     )
@@ -124,15 +125,15 @@ fun RulesScreen(state: UiState, vm: MailViewModel) {
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(rule.name.ifBlank { "Rule" }, style = MaterialTheme.typography.bodyLarge)
+                                    Text(rule.name.ifBlank { tr("Rule") }, style = MaterialTheme.typography.bodyLarge)
                                     Text(
                                         describe(rule, accountEmail),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                     Row {
-                                        TextButton(onClick = { editing = rule }) { Text("Edit") }
-                                        TextButton(onClick = { vm.deleteRule(rule.id) }) { Text("Delete") }
+                                        TextButton(onClick = { editing = rule }) { Text(tr("Edit")) }
+                                        TextButton(onClick = { vm.deleteRule(rule.id) }) { Text(tr("Delete")) }
                                     }
                                 }
                                 Switch(
@@ -171,22 +172,22 @@ private fun RuleDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (state.settings.rules.any { it.id == rule.id }) "Edit rule" else "New rule") },
+        title = { Text(if (state.settings.rules.any { it.id == rule.id }) tr("Edit rule") else tr("New rule")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = rule.name,
                     onValueChange = { rule = rule.copy(name = it) },
-                    label = { Text("Name (optional)") },
+                    label = { Text(tr("Name (optional)")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text("Account", style = MaterialTheme.typography.labelMedium)
+                Text(tr("Account"), style = MaterialTheme.typography.labelMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = rule.accountId.isEmpty(),
                         onClick = { rule = rule.copy(accountId = "", target = "") },
-                        label = { Text("All") },
+                        label = { Text(tr("All")) },
                     )
                 }
                 state.accounts.forEach { a ->
@@ -196,7 +197,7 @@ private fun RuleDialog(
                         label = { Text(a.email) },
                     )
                 }
-                Text("When", style = MaterialTheme.typography.labelMedium)
+                Text(tr("When"), style = MaterialTheme.typography.labelMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     RuleField.entries.forEach { f ->
                         FilterChip(
@@ -205,9 +206,9 @@ private fun RuleDialog(
                             label = {
                                 Text(
                                     when (f) {
-                                        RuleField.FROM -> "From"
-                                        RuleField.TO -> "To"
-                                        RuleField.SUBJECT -> "Subject"
+                                        RuleField.FROM -> tr("From")
+                                        RuleField.TO -> tr("To")
+                                        RuleField.SUBJECT -> tr("Subject")
                                     }
                                 )
                             },
@@ -217,17 +218,17 @@ private fun RuleDialog(
                 OutlinedTextField(
                     value = rule.text,
                     onValueChange = { rule = rule.copy(text = it) },
-                    label = { Text("contains") },
+                    label = { Text(tr("contains")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text("Then", style = MaterialTheme.typography.labelMedium)
+                Text(tr("Then"), style = MaterialTheme.typography.labelMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(
-                        RuleAction.MOVE to "Move",
-                        RuleAction.MARK_READ to "Read",
-                        RuleAction.STAR to "Star",
-                        RuleAction.DELETE to "Delete",
+                        RuleAction.MOVE to tr("Move"),
+                        RuleAction.MARK_READ to tr("Read"),
+                        RuleAction.STAR to tr("Star"),
+                        RuleAction.DELETE to tr("Delete"),
                     ).forEach { (a, label) ->
                         FilterChip(
                             selected = rule.action == a,
@@ -239,14 +240,14 @@ private fun RuleDialog(
                 if (rule.action == RuleAction.MOVE) {
                     if (needsAccount) {
                         Text(
-                            "Choose an account above to pick a folder.",
+                            tr("Choose an account above to pick a folder."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     } else {
                         Box {
                             OutlinedButton(onClick = { folderMenu = true }) {
-                                Text(if (rule.target.isBlank()) "Choose folder" else rule.target)
+                                Text(if (rule.target.isBlank()) tr("Choose folder") else rule.target)
                             }
                             DropdownMenu(expanded = folderMenu, onDismissRequest = { folderMenu = false }) {
                                 folders.forEach { f ->
@@ -264,7 +265,7 @@ private fun RuleDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onSave(rule) }, enabled = canSave) { Text("Save") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = { onSave(rule) }, enabled = canSave) { Text(tr("Save")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }

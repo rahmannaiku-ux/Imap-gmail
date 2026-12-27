@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Context
@@ -88,7 +89,7 @@ fun groupThreads(headers: List<MailHeader>, enabled: Boolean): List<List<MailHea
     val groups = LinkedHashMap<String, MutableList<MailHeader>>()
     for (h in headers) {
         val subject = normalizeSubject(h.subject)
-        val key = if (subject.isEmpty() || subject == "(no subject)") h.listKey else "${h.accountId}|$subject"
+        val key = if (subject.isEmpty() || subject == tr("(no subject)")) h.listKey else "${h.accountId}|$subject"
         groups.getOrPut(key) { mutableListOf() }.add(h)
     }
     return groups.values.map { it.toList() }
@@ -188,7 +189,7 @@ fun ScheduleDialog(
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 
@@ -203,7 +204,7 @@ fun FolderPickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Move to") },
+        title = { Text(tr("Move to")) },
         text = {
             LazyColumn {
                 items(folders.filter { it.fullName != currentFolder }, key = { it.fullName }) { f ->
@@ -219,7 +220,7 @@ fun FolderPickerDialog(
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }
 
@@ -235,7 +236,7 @@ fun AiCard(ai: AiState, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Default.AutoAwesome, null, Modifier.size(18.dp))
                 Text(ai.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, "Dismiss") }
+                IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, tr("Dismiss")) }
             }
             when {
                 ai.loading -> CircularProgressIndicator(Modifier.padding(8.dp).size(22.dp), strokeWidth = 2.dp)

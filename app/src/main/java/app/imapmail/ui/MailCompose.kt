@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import android.app.Application
 import android.content.ContentValues
 import android.net.Uri
@@ -278,7 +279,7 @@ internal fun MailViewModel.leaveCompose() {
     }
     viewModelScope.launch {
         val saved = saveDraft(c, silent = false)
-        if (saved != null) toast("Draft saved")
+        if (saved != null) toast(tr("Draft saved"))
         // The attachment copies are now inside the stored draft; reopening it downloads them again.
         if (saved != null) c.attachments.forEach { OutboxProcessor.cleanup(it.path) }
     }
@@ -295,7 +296,7 @@ fun MailViewModel.discardDraft() {
     if (account != null && drafts != null && id != null) {
         op { Repos.get(account).deleteDraft(drafts, id) }
     }
-    toast("Draft discarded")
+    toast(tr("Draft discarded"))
 }
 
 internal fun MailViewModel.openDraft(h: MailHeader) {
@@ -324,7 +325,7 @@ internal fun MailViewModel.openDraft(h: MailHeader) {
                 cc = m.cc.joinToString(", "),
                 bcc = m.bcc.joinToString(", "),
                 showBcc = m.bcc.isNotEmpty(),
-                subject = if (m.header.subject == "(no subject)") "" else m.header.subject,
+                subject = if (m.header.subject == tr("(no subject)")) "" else m.header.subject,
                 body = plainBody(m),
                 attachments = files,
                 inReplyTo = m.inReplyTo,
@@ -355,13 +356,13 @@ fun MailViewModel.send(sendAt: Long? = null) {
     val s = _state.value
     val c = s.compose
     if (c.to.isBlank()) {
-        toast("Add at least one recipient")
+        toast(tr("Add at least one recipient"))
         return
     }
     if (!validRecipients(c.to) || (c.cc.isNotBlank() && !validRecipients(c.cc)) ||
         (c.bcc.isNotBlank() && !validRecipients(c.bcc))
     ) {
-        toast("Check the recipient addresses")
+        toast(tr("Check the recipient addresses"))
         return
     }
     val account = accountFor(c.accountId) ?: return
@@ -386,7 +387,7 @@ fun MailViewModel.send(sendAt: Long? = null) {
             it.copy(
                 compose = ComposeState(),
                 suggestions = emptyList(),
-                undo = if (showUndo) UndoInfo(id, "Sending…", UndoKind.SEND) else it.undo,
+                undo = if (showUndo) UndoInfo(id, tr("Sending…"), UndoKind.SEND) else it.undo,
                 toast = if (sendAt != null) "Scheduled for ${formatFullDate(at)}" else it.toast,
             )
         }

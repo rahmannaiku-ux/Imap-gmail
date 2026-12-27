@@ -9,6 +9,9 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+// An OAuth client ID of type "Android" from Google Cloud. Blank hides Google sign-in.
+val googleClientId: String = System.getenv("GOOGLE_CLIENT_ID").orEmpty().trim()
+
 val keystorePath: String? = System.getenv("SIGNING_KEYSTORE_PATH")
 
 android {
@@ -23,6 +26,9 @@ android {
         versionName = "2.3"
         // "owner/name" of the public GitHub repository that holds released APKs. Editable in Settings.
         buildConfigField("String", "UPDATE_REPO", "\"${System.getenv("UPDATE_REPO").orEmpty()}\"")
+        buildConfigField("String", "GOOGLE_CLIENT_ID", "\"$googleClientId\"")
+        manifestPlaceholders["oauthScheme"] = if (googleClientId.isBlank()) "app.imapmail.oauth"
+        else "com.googleusercontent.apps." + googleClientId.removeSuffix(".apps.googleusercontent.com")
     }
 
     signingConfigs {

@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -87,7 +88,7 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
                     onValueChange = { text = it },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Best regards, Your name") },
+                    placeholder = { Text(tr("Best regards, Your name")) },
                     supportingText = { Text("Formatting: **bold**, __italic__, [link text](https://example.com)") },
                 )
             },
@@ -95,51 +96,51 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
                 TextButton(onClick = {
                     vm.updateAccount(account.copy(signature = text))
                     signatureFor = null
-                }) { Text("Save") }
+                }) { Text(tr("Save")) }
             },
-            dismissButton = { TextButton(onClick = { signatureFor = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { signatureFor = null }) { Text(tr("Cancel")) } },
         )
     }
     removeFor?.let { account ->
         AlertDialog(
             onDismissRequest = { removeFor = null },
             title = { Text("Remove ${account.email}?") },
-            text = { Text("The account and its saved messages are removed from this phone. Your mail stays on the server.") },
+            text = { Text(tr("The account and its saved messages are removed from this phone. Your mail stays on the server.")) },
             confirmButton = {
                 TextButton(onClick = {
                     vm.removeAccount(account.id)
                     removeFor = null
-                }) { Text("Remove") }
+                }) { Text(tr("Remove")) }
             },
-            dismissButton = { TextButton(onClick = { removeFor = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { removeFor = null }) { Text(tr("Cancel")) } },
         )
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Settings") },
+                title = { Text(tr("Settings")) },
                 navigationIcon = {
-                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) }
                 },
             )
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState())) {
 
-            SectionTitle("Accounts")
+            SectionTitle(tr("Accounts"))
             state.accounts.forEach { a ->
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
                     Text(a.email, style = MaterialTheme.typography.bodyLarge)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         TextButton(onClick = { signatureFor = a }) {
-                            Text(if (a.signature.isBlank()) "Add signature" else "Edit signature")
+                            Text(if (a.signature.isBlank()) tr("Add signature") else tr("Edit signature"))
                         }
-                        TextButton(onClick = { removeFor = a }) { Text("Remove") }
+                        TextButton(onClick = { removeFor = a }) { Text(tr("Remove")) }
                     }
                 }
                 SwitchRow(
-                    title = "Notify for new mail",
+                    title = tr("Notify for new mail"),
                     subtitle = null,
                     checked = a.notify,
                     onChange = { vm.updateAccount(a.copy(notify = it)) },
@@ -149,9 +150,9 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
             OutlinedButton(
                 onClick = { vm.open(Screen.LOGIN) },
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            ) { Text("Add account") }
+            ) { Text(tr("Add account")) }
 
-            SectionTitle("Appearance")
+            SectionTitle(tr("Appearance"))
             Row(
                 Modifier.padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -163,9 +164,9 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
                         label = {
                             Text(
                                 when (mode) {
-                                    ThemeMode.SYSTEM -> "System"
-                                    ThemeMode.LIGHT -> "Light"
-                                    ThemeMode.DARK -> "Dark"
+                                    ThemeMode.SYSTEM -> tr("System")
+                                    ThemeMode.LIGHT -> tr("Light")
+                                    ThemeMode.DARK -> tr("Dark")
                                 }
                             )
                         },
@@ -173,29 +174,49 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
                 }
             }
 
-            SectionTitle("Security")
+            SectionTitle(tr("Language"))
+            val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+            Row(
+                Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                listOf(false to "English", true to "বাংলা").forEach { (bangla, label) ->
+                    FilterChip(
+                        selected = app.imapmail.data.L10n.bangla == bangla,
+                        onClick = {
+                            activity?.let {
+                                app.imapmail.data.L10n.setBangla(it, bangla)
+                                it.recreate()
+                            }
+                        },
+                        label = { Text(label) },
+                    )
+                }
+            }
+
+            SectionTitle(tr("Security"))
             SwitchRow(
-                title = "App lock",
-                subtitle = "Ask for your fingerprint, face or screen lock when you open the app. Also hides it in the app switcher.",
+                title = tr("App lock"),
+                subtitle = tr("Ask for your fingerprint, face or screen lock when you open the app. Also hides it in the app switcher."),
                 checked = s.appLock,
                 onChange = { vm.updateSettings { st -> st.copy(appLock = it) } },
             )
 
-            SectionTitle("Mailbox")
+            SectionTitle(tr("Mailbox"))
             SwitchRow(
-                title = "Group by conversation",
-                subtitle = "Messages with the same subject appear as one row.",
+                title = tr("Group by conversation"),
+                subtitle = tr("Messages with the same subject appear as one row."),
                 checked = s.threading,
                 onChange = { vm.updateSettings { st -> st.copy(threading = it) } },
             )
             SwitchRow(
-                title = "Always load remote images",
-                subtitle = "Off by default. Remote images can tell the sender that you opened the message. You can still load them for a single message.",
+                title = tr("Always load remote images"),
+                subtitle = tr("Off by default. Remote images can tell the sender that you opened the message. You can still load them for a single message."),
                 checked = s.loadRemoteImages,
                 onChange = { vm.updateSettings { st -> st.copy(loadRemoteImages = it) } },
             )
             Text(
-                "Undo delay for send, delete and move",
+                tr("Undo delay for send, delete and move"),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
             )
@@ -207,32 +228,32 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
                     FilterChip(
                         selected = s.undoSeconds == secs,
                         onClick = { vm.updateSettings { st -> st.copy(undoSeconds = secs) } },
-                        label = { Text(if (secs == 0) "Off" else "${secs}s") },
+                        label = { Text(if (secs == 0) tr("Off") else "${secs}s") },
                     )
                 }
             }
 
-            SectionTitle("Notifications and sync")
+            SectionTitle(tr("Notifications and sync"))
             SwitchRow(
-                title = "Check for mail in the background",
-                subtitle = "About every 15 minutes. Also runs your rules and wakes snoozed messages.",
+                title = tr("Check for mail in the background"),
+                subtitle = tr("About every 15 minutes. Also runs your rules and wakes snoozed messages."),
                 checked = s.backgroundSync,
                 onChange = { vm.updateSettings { st -> st.copy(backgroundSync = it) } },
             )
             SwitchRow(
-                title = "Instant notifications",
-                subtitle = "Keeps a connection open so mail arrives within seconds. Shows a quiet, permanent notification and uses more battery.",
+                title = tr("Instant notifications"),
+                subtitle = tr("Keeps a connection open so mail arrives within seconds. Shows a quiet, permanent notification and uses more battery."),
                 checked = s.instantNotify,
                 onChange = { vm.updateSettings { st -> st.copy(instantNotify = it) } },
             )
 
-            SectionTitle("Automation")
+            SectionTitle(tr("Automation"))
             OutlinedButton(
                 onClick = { vm.open(Screen.RULES) },
                 modifier = Modifier.padding(horizontal = 16.dp),
             ) { Text("Mail rules (${s.rules.size})") }
 
-            SectionTitle("Updates")
+            SectionTitle(tr("Updates"))
             UpdateSettings()
 
             SectionTitle("Claude")
@@ -246,7 +267,7 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
             OutlinedTextField(
                 value = apiKey,
                 onValueChange = { apiKey = it },
-                label = { Text("API key") },
+                label = { Text(tr("API key")) },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -254,7 +275,7 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
             OutlinedTextField(
                 value = model,
                 onValueChange = { model = it },
-                label = { Text("Model") },
+                label = { Text(tr("Model")) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             )
@@ -263,7 +284,7 @@ fun SettingsScreen(state: UiState, vm: MailViewModel) {
                     vm.updateSettings { st -> st.copy(claudeKey = apiKey.trim(), claudeModel = model.trim()) }
                 },
                 modifier = Modifier.padding(16.dp),
-            ) { Text("Save Claude settings") }
+            ) { Text(tr("Save Claude settings")) }
         }
     }
 }

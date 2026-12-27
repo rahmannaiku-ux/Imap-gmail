@@ -1,5 +1,6 @@
 package app.imapmail.bg
 
+import app.imapmail.data.tr
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -25,7 +26,7 @@ object Notifier {
             NotificationChannel(CHANNEL_MAIL, "Mail", NotificationManager.IMPORTANCE_DEFAULT)
         )
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_SERVICE, "Instant notifications", NotificationManager.IMPORTANCE_MIN)
+            NotificationChannel(CHANNEL_SERVICE, tr("Instant notifications"), NotificationManager.IMPORTANCE_MIN)
         )
     }
 
@@ -40,7 +41,7 @@ object Notifier {
         ensureChannels(ctx)
         return NotificationCompat.Builder(ctx, CHANNEL_SERVICE)
             .setSmallIcon(app.imapmail.R.drawable.ic_stat_patronora)
-            .setContentTitle("Watching for new mail")
+            .setContentTitle(tr("Watching for new mail"))
             .setContentIntent(openApp(ctx))
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_MIN)
@@ -72,7 +73,7 @@ object Notifier {
 
     /**
      * One notification per new message (up to [MAX_SHOWN]) with Mark read / Archive / Delete buttons,
-     * bundled under one summary per account, which has its own "Mark all read" button.
+     * bundled under one summary per account, which has its own tr("Mark all read") button.
      */
     fun newMail(ctx: Context, account: Account, items: List<MailHeader>) {
         if (items.isEmpty()) return
@@ -89,17 +90,17 @@ object Notifier {
             val n = NotificationCompat.Builder(ctx, CHANNEL_MAIL)
                 .setSmallIcon(app.imapmail.R.drawable.ic_stat_patronora)
                 .setContentTitle(h.from)
-                .setContentText(h.subject.ifBlank { "(no subject)" })
-                .setStyle(NotificationCompat.BigTextStyle().bigText(h.subject.ifBlank { "(no subject)" }).setSummaryText(account.email))
+                .setContentText(h.subject.ifBlank { tr("(no subject)") })
+                .setStyle(NotificationCompat.BigTextStyle().bigText(h.subject.ifBlank { tr("(no subject)") }).setSummaryText(account.email))
                 .setWhen(h.dateMillis)
                 .setShowWhen(true)
                 .setGroup(group)
                 .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
                 .setContentIntent(openApp(ctx))
                 .setAutoCancel(true)
-                .addAction(0, "Mark read", actionIntent(ctx, MailAction.MARK_READ, account, only, intArrayOf(id)))
-                .addAction(0, "Archive", actionIntent(ctx, MailAction.ARCHIVE, account, only, intArrayOf(id)))
-                .addAction(0, "Delete", actionIntent(ctx, MailAction.DELETE, account, only, intArrayOf(id)))
+                .addAction(0, tr("Mark read"), actionIntent(ctx, MailAction.MARK_READ, account, only, intArrayOf(id)))
+                .addAction(0, tr("Archive"), actionIntent(ctx, MailAction.ARCHIVE, account, only, intArrayOf(id)))
+                .addAction(0, tr("Delete"), actionIntent(ctx, MailAction.DELETE, account, only, intArrayOf(id)))
                 .build()
             show(ctx, id, n)
         }
@@ -120,7 +121,7 @@ object Notifier {
             .setContentIntent(openApp(ctx))
             .setAutoCancel(true)
             .addAction(
-                0, "Mark all read",
+                0, tr("Mark all read"),
                 actionIntent(ctx, MailAction.MARK_READ, account, allUids, childIds + summaryId),
             )
             .build()

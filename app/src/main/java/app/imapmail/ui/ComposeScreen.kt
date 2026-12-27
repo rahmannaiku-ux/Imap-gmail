@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -125,12 +126,12 @@ fun ComposeScreen(state: UiState, vm: MailViewModel) {
         var url by remember { mutableStateOf("https://") }
         AlertDialog(
             onDismissRequest = { showLink = false },
-            title = { Text("Add a link") },
+            title = { Text(tr("Add a link")) },
             text = {
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it.trim() },
-                    label = { Text("Web address") },
+                    label = { Text(tr("Web address")) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 )
@@ -142,9 +143,9 @@ fun ComposeScreen(state: UiState, vm: MailViewModel) {
                         showLink = false
                         applyEdit(RichText.insertLink(body.text, body.selection.start, body.selection.end, url))
                     },
-                ) { Text("Add") }
+                ) { Text(tr("Add")) }
             },
-            dismissButton = { TextButton(onClick = { showLink = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { showLink = false }) { Text(tr("Cancel")) } },
         )
     }
 
@@ -154,7 +155,7 @@ fun ComposeScreen(state: UiState, vm: MailViewModel) {
 
     if (showSchedule) {
         ScheduleDialog(
-            title = "Send later",
+            title = tr("Send later"),
             context = context,
             onPick = { vm.send(sendAt = it) },
             onDismiss = { showSchedule = false },
@@ -175,28 +176,28 @@ fun ComposeScreen(state: UiState, vm: MailViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Compose") },
+                title = { Text(tr("Compose")) },
                 navigationIcon = {
-                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) }
                 },
                 actions = {
                     IconButton(onClick = { picker.launch(arrayOf("*/*")) }) {
-                        Icon(Icons.Default.AttachFile, "Attach files")
+                        Icon(Icons.Default.AttachFile, tr("Attach files"))
                     }
-                    IconButton(onClick = { vm.send() }) { Icon(Icons.AutoMirrored.Filled.Send, "Send") }
+                    IconButton(onClick = { vm.send() }) { Icon(Icons.AutoMirrored.Filled.Send, tr("Send")) }
                     Box {
-                        IconButton(onClick = { showMenu = true }) { Icon(Icons.Default.MoreVert, "More") }
+                        IconButton(onClick = { showMenu = true }) { Icon(Icons.Default.MoreVert, tr("More")) }
                         DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                             DropdownMenuItem(
-                                text = { Text("Send later…") },
+                                text = { Text(tr("Send later…")) },
                                 onClick = { showMenu = false; showSchedule = true },
                             )
                             DropdownMenuItem(
-                                text = { Text(if (c.showBcc) "Hide Bcc" else "Add Bcc") },
+                                text = { Text(if (c.showBcc) tr("Hide Bcc") else tr("Add Bcc")) },
                                 onClick = { showMenu = false; vm.updateCompose { it.copy(showBcc = !it.showBcc) } },
                             )
                             DropdownMenuItem(
-                                text = { Text("Discard draft") },
+                                text = { Text(tr("Discard draft")) },
                                 onClick = { showMenu = false; vm.discardDraft() },
                             )
                         }
@@ -243,7 +244,7 @@ fun ComposeScreen(state: UiState, vm: MailViewModel) {
                     vm.updateCompose { it.copy(to = v) }
                     vm.suggest(lastToken(v))
                 },
-                label = { Text("To (separate with commas)") },
+                label = { Text(tr("To (separate with commas)")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             )
@@ -289,7 +290,7 @@ fun ComposeScreen(state: UiState, vm: MailViewModel) {
             OutlinedTextField(
                 value = c.subject,
                 onValueChange = { v -> vm.updateCompose { it.copy(subject = v) } },
-                label = { Text("Subject") },
+                label = { Text(tr("Subject")) },
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             )
 
@@ -317,14 +318,14 @@ fun ComposeScreen(state: UiState, vm: MailViewModel) {
 
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = { applyEdit(RichText.toggleWrap(body.text, body.selection.start, body.selection.end, "**")) }) {
-                    Icon(Icons.Default.FormatBold, "Bold")
+                    Icon(Icons.Default.FormatBold, tr("Bold"))
                 }
                 IconButton(onClick = { applyEdit(RichText.toggleWrap(body.text, body.selection.start, body.selection.end, "__")) }) {
-                    Icon(Icons.Default.FormatItalic, "Italic")
+                    Icon(Icons.Default.FormatItalic, tr("Italic"))
                 }
-                IconButton(onClick = { showLink = true }) { Icon(Icons.Default.InsertLink, "Add link") }
+                IconButton(onClick = { showLink = true }) { Icon(Icons.Default.InsertLink, tr("Add link")) }
                 IconButton(onClick = { applyEdit(RichText.toggleBullets(body.text, body.selection.start, body.selection.end)) }) {
-                    Icon(Icons.Default.FormatListBulleted, "Bulleted list")
+                    Icon(Icons.Default.FormatListBulleted, tr("Bulleted list"))
                 }
             }
             OutlinedTextField(
@@ -333,7 +334,7 @@ fun ComposeScreen(state: UiState, vm: MailViewModel) {
                     body = v
                     if (v.text != c.body) vm.updateCompose { it.copy(body = v.text) }
                 },
-                label = { Text("Message") },
+                label = { Text(tr("Message")) },
                 visualTransformation = richTransformation,
                 modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
                 minLines = 10,

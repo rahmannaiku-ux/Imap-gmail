@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
@@ -89,7 +90,7 @@ fun MessageScreen(state: UiState, vm: MailViewModel) {
     }
     if (showSnooze) {
         ScheduleDialog(
-            title = "Snooze until",
+            title = tr("Snooze until"),
             context = context,
             onPick = { vm.snoozeCurrent(it) },
             onDismiss = { showSnooze = false },
@@ -98,7 +99,7 @@ fun MessageScreen(state: UiState, vm: MailViewModel) {
     if (showTone) {
         AlertDialog(
             onDismissRequest = { showTone = false },
-            title = { Text("Suggest a reply with Claude") },
+            title = { Text(tr("Suggest a reply with Claude")) },
             text = {
                 Column {
                     listOf("Friendly", "Formal", "Brief and direct").forEach { tone ->
@@ -115,7 +116,7 @@ fun MessageScreen(state: UiState, vm: MailViewModel) {
                         )
                     }
                     Text(
-                        "The message text is sent to Anthropic using your API key.",
+                        tr("The message text is sent to Anthropic using your API key."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp),
@@ -123,7 +124,7 @@ fun MessageScreen(state: UiState, vm: MailViewModel) {
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { showTone = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { showTone = false }) { Text(tr("Cancel")) } },
         )
     }
 
@@ -132,42 +133,42 @@ fun MessageScreen(state: UiState, vm: MailViewModel) {
             TopAppBar(
                 title = {},
                 navigationIcon = {
-                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) }
                 },
                 actions = {
                     if (m != null) {
                         IconButton(onClick = vm::toggleStarCurrent) {
                             Icon(
                                 if (m.header.flagged) Icons.Default.Star else Icons.Default.StarBorder,
-                                "Star",
+                                tr("Star"),
                                 tint = if (m.header.flagged) Color(0xFFF4B400) else MaterialTheme.colorScheme.onSurface,
                             )
                         }
-                        IconButton(onClick = vm::summarizeMessage) { Icon(Icons.Default.AutoAwesome, "Summarize") }
-                        IconButton(onClick = vm::deleteCurrent) { Icon(Icons.Default.Delete, "Delete") }
+                        IconButton(onClick = vm::summarizeMessage) { Icon(Icons.Default.AutoAwesome, tr("Summarize")) }
+                        IconButton(onClick = vm::deleteCurrent) { Icon(Icons.Default.Delete, tr("Delete")) }
                         Box {
-                            IconButton(onClick = { showMenu = true }) { Icon(Icons.Default.MoreVert, "More") }
+                            IconButton(onClick = { showMenu = true }) { Icon(Icons.Default.MoreVert, tr("More")) }
                             DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                                 DropdownMenuItem(
-                                    text = { Text("Suggest a reply (Claude)") },
+                                    text = { Text(tr("Suggest a reply (Claude)")) },
                                     onClick = { showMenu = false; showTone = true },
                                 )
                                 if (vm.hasArchive(m.header.accountId)) {
                                     DropdownMenuItem(
-                                        text = { Text("Archive") },
+                                        text = { Text(tr("Archive")) },
                                         onClick = { showMenu = false; vm.archiveCurrent() },
                                     )
                                 }
                                 DropdownMenuItem(
-                                    text = { Text("Snooze…") },
+                                    text = { Text(tr("Snooze…")) },
                                     onClick = { showMenu = false; showSnooze = true },
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Move to…") },
+                                    text = { Text(tr("Move to…")) },
                                     onClick = { showMenu = false; showMove = true },
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Mark as unread") },
+                                    text = { Text(tr("Mark as unread")) },
                                     onClick = { showMenu = false; vm.markCurrentUnread() },
                                 )
                             }
@@ -349,7 +350,7 @@ private fun MessageHeader(
                     )
                 }
                 if (offerImages) {
-                    AssistChip(onClick = onLoadImages, label = { Text("Load remote images") })
+                    AssistChip(onClick = onLoadImages, label = { Text(tr("Load remote images")) })
                 }
             }
         }

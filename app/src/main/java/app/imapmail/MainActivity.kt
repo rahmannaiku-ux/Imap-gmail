@@ -1,5 +1,6 @@
 package app.imapmail
 
+import app.imapmail.data.tr
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.imapmail.data.GoogleAuth
 import app.imapmail.data.Prefs
 import app.imapmail.ui.ComposeScreen
 import app.imapmail.ui.ImapMailTheme
@@ -43,6 +45,7 @@ import app.imapmail.ui.SettingsScreen
 import app.imapmail.ui.SnoozedScreen
 import app.imapmail.ui.parseExternalCompose
 import app.imapmail.ui.ThreadScreen
+import app.imapmail.ui.finishGoogleSignIn
 import app.imapmail.ui.undo
 import app.imapmail.ui.UpdatePrompt
 
@@ -75,7 +78,7 @@ class MainActivity : FragmentActivity() {
                     if (u != null) {
                         val result = snackbar.showSnackbar(
                             message = u.label,
-                            actionLabel = "Undo",
+                            actionLabel = tr("Undo"),
                             duration = SnackbarDuration.Indefinite,
                         )
                         if (result == SnackbarResult.ActionPerformed) vm.undo()
@@ -147,6 +150,12 @@ class MainActivity : FragmentActivity() {
 
     /** A mailto: link or Share-menu request opens the compose screen; each intent is handled once. */
     private fun handleIncoming(intent: Intent?) {
+        val redirect = intent?.data?.takeIf { GoogleAuth.isRedirect(it) }
+        if (redirect != null) {
+            setIntent(Intent(this, MainActivity::class.java))
+            vm.finishGoogleSignIn(redirect)
+            return
+        }
         val x = parseExternalCompose(intent) ?: return
         setIntent(Intent(this, MainActivity::class.java))
         vm.composeFromExternal(x)

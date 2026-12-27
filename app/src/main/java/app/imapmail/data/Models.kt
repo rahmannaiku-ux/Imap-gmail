@@ -17,7 +17,19 @@ data class Account(
     val smtpPort: Int = 465,
     val signature: String = "",
     val notify: Boolean = true,
+    /** Signed in with Google: [password] then holds the OAuth refresh token. */
+    val oauth: Boolean = false,
 )
+
+/** Turns a refresh token into a current access token. Set when the app starts. */
+object OAuthTokens {
+    @Volatile
+    var provider: ((String) -> String)? = null
+
+    /** The password to send to the mail server for this account. */
+    fun secret(a: Account): String =
+        if (a.oauth) checkNotNull(provider) { "Google sign-in is not set up" }(a.password) else a.password
+}
 
 enum class FolderRole { INBOX, DRAFTS, SENT, ARCHIVE, JUNK, TRASH, OTHER }
 

@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -32,7 +33,7 @@ private fun UpdateDialog(update: Update, onClose: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     AlertDialog(
         onDismissRequest = { if (percent == null) onClose() },
-        title = { Text("Update available") },
+        title = { Text(tr("Update available")) },
         text = {
             Text(
                 error ?: percent?.let { "Downloading $it%" }
@@ -52,14 +53,14 @@ private fun UpdateDialog(update: Update, onClose: () -> Unit) {
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
-                            error = e.message ?: "Update failed"
+                            error = e.message ?: tr("Update failed")
                             percent = null
                         }
                     }
                 },
-            ) { Text("Install") }
+            ) { Text(tr("Install")) }
         },
-        dismissButton = { TextButton(enabled = percent == null, onClick = onClose) { Text("Later") } },
+        dismissButton = { TextButton(enabled = percent == null, onClick = onClose) { Text(tr("Later")) } },
     )
 }
 
@@ -87,27 +88,27 @@ fun UpdateSettings() {
         OutlinedTextField(
             value = repo,
             onValueChange = { repo = it },
-            label = { Text("Update repository (owner/name)") },
+            label = { Text(tr("Update repository (owner/name)")) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
         Button(
             onClick = {
                 Updater.setRepo(ctx, repo)
-                status = "Checking"
+                status = tr("Checking")
                 scope.launch {
                     try {
                         update = Updater.check(ctx)
-                        status = if (update == null) "You have the latest version" else null
+                        status = if (update == null) tr("You have the latest version") else null
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        status = e.message ?: "Could not check"
+                        status = e.message ?: tr("Could not check")
                     }
                 }
             },
             modifier = Modifier.padding(top = 8.dp),
-        ) { Text("Check for updates") }
+        ) { Text(tr("Check for updates")) }
         status?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
     }
     update?.let { UpdateDialog(it) { update = null } }

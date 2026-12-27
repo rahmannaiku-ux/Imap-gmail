@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,9 +32,9 @@ fun OutboxScreen(state: UiState, vm: MailViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Outbox") },
+                title = { Text(tr("Outbox")) },
                 navigationIcon = {
-                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) }
                 },
             )
         },
@@ -41,7 +42,7 @@ fun OutboxScreen(state: UiState, vm: MailViewModel) {
         Box(Modifier.padding(padding).fillMaxSize()) {
             if (state.outbox.isEmpty()) {
                 Text(
-                    "Nothing waiting to be sent.",
+                    tr("Nothing waiting to be sent."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.Center),
                 )
@@ -50,7 +51,7 @@ fun OutboxScreen(state: UiState, vm: MailViewModel) {
                     items(state.outbox, key = { it.id }) { item ->
                         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
                             Text(
-                                item.subject.ifBlank { "(no subject)" },
+                                item.subject.ifBlank { tr("(no subject)") },
                                 style = MaterialTheme.typography.bodyLarge,
                                 maxLines = 1,
                             )
@@ -61,12 +62,12 @@ fun OutboxScreen(state: UiState, vm: MailViewModel) {
                                 maxLines = 1,
                             )
                             val status = when (item.state) {
-                                OutboxState.SENDING -> "Sending…"
+                                OutboxState.SENDING -> tr("Sending…")
                                 OutboxState.FAILED -> "Failed: ${item.error ?: "couldn't send"}"
                                 else -> if (item.sendAt > System.currentTimeMillis() + 60_000) {
                                     "Scheduled for ${formatFullDate(item.sendAt)}"
                                 } else {
-                                    "Waiting to send"
+                                    tr("Waiting to send")
                                 }
                             }
                             Text(
@@ -77,11 +78,11 @@ fun OutboxScreen(state: UiState, vm: MailViewModel) {
                             )
                             if (item.state != OutboxState.SENDING) {
                                 Row {
-                                    TextButton(onClick = { vm.editQueued(item.id) }) { Text("Edit") }
+                                    TextButton(onClick = { vm.editQueued(item.id) }) { Text(tr("Edit")) }
                                     if (item.state == OutboxState.FAILED) {
-                                        TextButton(onClick = { vm.retryQueued(item.id) }) { Text("Retry") }
+                                        TextButton(onClick = { vm.retryQueued(item.id) }) { Text(tr("Retry")) }
                                     }
-                                    TextButton(onClick = { vm.deleteQueued(item.id) }) { Text("Delete") }
+                                    TextButton(onClick = { vm.deleteQueued(item.id) }) { Text(tr("Delete")) }
                                 }
                             }
                         }
@@ -99,9 +100,9 @@ fun SnoozedScreen(state: UiState, vm: MailViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Snoozed") },
+                title = { Text(tr("Snoozed")) },
                 navigationIcon = {
-                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) }
                 },
             )
         },
@@ -109,7 +110,7 @@ fun SnoozedScreen(state: UiState, vm: MailViewModel) {
         Box(Modifier.padding(padding).fillMaxSize()) {
             if (state.snoozes.isEmpty()) {
                 Text(
-                    "No snoozed messages.",
+                    tr("No snoozed messages."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.Center),
                 )
@@ -121,7 +122,7 @@ fun SnoozedScreen(state: UiState, vm: MailViewModel) {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(Modifier.weight(1f)) {
-                                Text(s.subject.ifBlank { "(no subject)" }, maxLines = 1)
+                                Text(s.subject.ifBlank { tr("(no subject)") }, maxLines = 1)
                                 Text(
                                     "${s.from} · back ${formatFullDate(s.until)}",
                                     style = MaterialTheme.typography.bodySmall,
@@ -129,7 +130,7 @@ fun SnoozedScreen(state: UiState, vm: MailViewModel) {
                                     maxLines = 1,
                                 )
                             }
-                            TextButton(onClick = { vm.unsnooze(s.id) }) { Text("Unsnooze") }
+                            TextButton(onClick = { vm.unsnooze(s.id) }) { Text(tr("Unsnooze")) }
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                     }

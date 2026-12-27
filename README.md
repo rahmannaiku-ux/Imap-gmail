@@ -29,6 +29,15 @@ One-time setup (without it, GitHub Actions still builds a debug APK):
 Every push to `main` then publishes a signed release. The app checks once a day and from Settings > Updates.
 The first signed build must be installed by hand after removing the old debug app.
 
+## Google sign-in (optional)
+1. In Google Cloud, enable the Gmail API, set up the consent screen and create an OAuth client of type **Android**:
+   package `app.imapmail`, SHA-1 of your signing key (`keytool -list -v -keystore release.keystore`).
+2. In that client's Advanced settings, enable **Custom URI scheme**.
+3. Add the repository variable `GOOGLE_CLIENT_ID` and push to `main`.
+
+The mail scope is restricted by Google: while the consent screen is in "Testing", only listed test users can
+sign in and they must sign in again every 7 days. Wider use needs Google's verification.
+
 ## Features
 
 **Reading and organizing**
@@ -69,8 +78,8 @@ The first signed build must be installed by hand after removing the old debug ap
 
 ## Notes
 - Gmail, Outlook, Yahoo and iCloud need an app password and IMAP enabled on the account.
-- OAuth sign-in for Gmail and Outlook is not included; it needs client IDs registered under your own Google and Microsoft developer accounts.
-- Not yet included: multiple Cc/Bcc address book, search across all accounts at once beyond the Inbox, Bangla/other interface languages, Google/Microsoft sign-in.
+- Google sign-in needs your own client ID (see above). Microsoft sign-in is not included.
+- Not yet included: multiple Cc/Bcc address book, search across all accounts at once beyond the Inbox, other interface languages (some Bangla screens still show English error messages and dates), Microsoft sign-in.
 - Notifications: one per message with Mark read / Archive / Delete buttons, grouped per account with "Mark all read". Background work (15-minute check, instant service, scheduled mail, snoozes) is restored after a reboot or an app update; where Android refuses to start the instant service straight after boot, the 15-minute check keeps running.
 - Compose formatting: `**bold**`, `__italic__`, `[text](https://...)` and `- ` bullets (toolbar buttons insert them; signatures use them too). Messages with formatting go out as plain + HTML; others stay plain text. Reopening a saved draft shows its plain-text version.
 - `mailto:` links and the Share menu (text, links, photos, files) open the compose screen.

@@ -15,6 +15,7 @@ jobs:
       SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
       UPDATE_REPO: ${{ vars.UPDATE_REPO }}
+      GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
     steps:
       - uses: actions/checkout@v4
 

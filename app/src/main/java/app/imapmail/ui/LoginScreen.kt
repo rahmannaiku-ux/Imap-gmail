@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -86,19 +87,19 @@ fun LoginScreen(state: UiState, onLogin: (Account) -> Unit, onBack: (() -> Unit)
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (onBack != null) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) }
         } else {
             Spacer(Modifier.height(32.dp))
         }
         if (onBack != null) {
-            Text("Add an account", style = MaterialTheme.typography.headlineLarge)
+            Text(tr("Add an account"), style = MaterialTheme.typography.headlineLarge)
         } else {
             PatronoraLogo(height = 56.dp)
             Spacer(Modifier.height(8.dp))
-            Text("Sign in", style = MaterialTheme.typography.headlineMedium)
+            Text(tr("Sign in"), style = MaterialTheme.typography.headlineMedium)
         }
         Text(
-            "Sign in with any email account that supports IMAP and SMTP.",
+            tr("Sign in with any email account that supports IMAP and SMTP."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -107,7 +108,7 @@ fun LoginScreen(state: UiState, onLogin: (Account) -> Unit, onBack: (() -> Unit)
         OutlinedTextField(
             value = email,
             onValueChange = ::onEmailChange,
-            label = { Text("Email address") },
+            label = { Text(tr("Email address")) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth(),
@@ -116,7 +117,7 @@ fun LoginScreen(state: UiState, onLogin: (Account) -> Unit, onBack: (() -> Unit)
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password / app password") },
+            label = { Text(tr("Password / app password")) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -125,21 +126,21 @@ fun LoginScreen(state: UiState, onLogin: (Account) -> Unit, onBack: (() -> Unit)
         )
 
         TextButton(onClick = { showServers = !showServers }) {
-            Text(if (showServers) "Hide server settings" else "Server settings")
+            Text(if (showServers) tr("Hide server settings") else tr("Server settings"))
         }
 
         if (showServers) {
             OutlinedTextField(
                 value = imapHost,
                 onValueChange = { imapHost = it; serversEdited = true },
-                label = { Text("IMAP server") },
+                label = { Text(tr("IMAP server")) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = imapPort,
                 onValueChange = { imapPort = it.filter(Char::isDigit); serversEdited = true },
-                label = { Text("IMAP port (SSL)") },
+                label = { Text(tr("IMAP port (SSL)")) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth(),
@@ -147,14 +148,14 @@ fun LoginScreen(state: UiState, onLogin: (Account) -> Unit, onBack: (() -> Unit)
             OutlinedTextField(
                 value = smtpHost,
                 onValueChange = { smtpHost = it; serversEdited = true },
-                label = { Text("SMTP server") },
+                label = { Text(tr("SMTP server")) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = smtpPort,
                 onValueChange = { smtpPort = it.filter(Char::isDigit); serversEdited = true },
-                label = { Text("SMTP port (465 SSL or 587 STARTTLS)") },
+                label = { Text(tr("SMTP port (465 SSL or 587 STARTTLS)")) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth(),
@@ -185,14 +186,16 @@ fun LoginScreen(state: UiState, onLogin: (Account) -> Unit, onBack: (() -> Unit)
             if (state.busy) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                    Text("Signing in…")
+                    Text(tr("Signing in…"))
                 }
             } else if (waitSeconds > 0) {
                 Text("Try again in %d:%02d".format(waitSeconds / 60, waitSeconds % 60))
             } else {
-                Text("Sign in")
+                Text(tr("Sign in"))
             }
         }
+
+        GoogleSignInButton(enabled = !state.busy)
 
         Text(
             "Gmail, Outlook, Yahoo and iCloud require an app-specific password " +

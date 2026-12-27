@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -144,7 +145,7 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
     }
     if (showSnooze) {
         ScheduleDialog(
-            title = "Snooze until",
+            title = tr("Snooze until"),
             context = context,
             onPick = { vm.snoozeSelected(it) },
             onDismiss = { showSnooze = false },
@@ -154,8 +155,8 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
     val activeFolders = state.activeAccountId?.let { state.folders[it] }.orEmpty()
     val currentFolder = activeFolders.firstOrNull { it.fullName == state.folder }
     val title = when {
-        unified -> "All inboxes"
-        else -> currentFolder?.displayName ?: "Inbox"
+        unified -> tr("All inboxes")
+        else -> currentFolder?.displayName ?: tr("Inbox")
     }
 
     ModalNavigationDrawer(
@@ -171,7 +172,7 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                     if (state.accounts.size > 1) {
                         NavigationDrawerItem(
                             icon = { Icon(Icons.Default.AllInbox, null) },
-                            label = { Text("All inboxes") },
+                            label = { Text(tr("All inboxes")) },
                             selected = unified,
                             onClick = {
                                 scope.launch { drawerState.close() }
@@ -213,7 +214,7 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     NavigationDrawerItem(
                         icon = { Icon(Icons.Default.Outbox, null) },
-                        label = { Text("Outbox" + if (state.outbox.isNotEmpty()) " (${state.outbox.size})" else "") },
+                        label = { Text(tr("Outbox") + if (state.outbox.isNotEmpty()) " (${state.outbox.size})" else "") },
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -223,7 +224,7 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                     )
                     NavigationDrawerItem(
                         icon = { Icon(Icons.Default.Snooze, null) },
-                        label = { Text("Snoozed" + if (state.snoozes.isNotEmpty()) " (${state.snoozes.size})" else "") },
+                        label = { Text(tr("Snoozed") + if (state.snoozes.isNotEmpty()) " (${state.snoozes.size})" else "") },
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -233,7 +234,7 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                     )
                     NavigationDrawerItem(
                         icon = { Icon(Icons.Default.Settings, null) },
-                        label = { Text("Settings") },
+                        label = { Text(tr("Settings")) },
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
@@ -252,41 +253,41 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                     selecting -> TopAppBar(
                         title = { Text("${state.selected.size} selected") },
                         navigationIcon = {
-                            IconButton(onClick = vm::clearSelection) { Icon(Icons.Default.Close, "Cancel selection") }
+                            IconButton(onClick = vm::clearSelection) { Icon(Icons.Default.Close, tr("Cancel selection")) }
                         },
                         actions = {
                             if (state.selected.all { vm.hasArchive(it.accountId) }) {
                                 IconButton(onClick = { vm.archiveKeys(state.selected.toList()) }) {
-                                    Icon(Icons.Default.Archive, "Archive")
+                                    Icon(Icons.Default.Archive, tr("Archive"))
                                 }
                             }
-                            IconButton(onClick = vm::deleteSelected) { Icon(Icons.Default.Delete, "Delete") }
+                            IconButton(onClick = vm::deleteSelected) { Icon(Icons.Default.Delete, tr("Delete")) }
                             Box {
-                                IconButton(onClick = { showMore = true }) { Icon(Icons.Default.MoreVert, "More") }
+                                IconButton(onClick = { showMore = true }) { Icon(Icons.Default.MoreVert, tr("More")) }
                                 DropdownMenu(expanded = showMore, onDismissRequest = { showMore = false }) {
                                     DropdownMenuItem(
-                                        text = { Text("Select all") },
+                                        text = { Text(tr("Select all")) },
                                         onClick = { showMore = false; vm.selectAll() },
                                     )
                                     DropdownMenuItem(
-                                        text = { Text("Mark as read") },
+                                        text = { Text(tr("Mark as read")) },
                                         onClick = { showMore = false; vm.markSelectedSeen(true) },
                                     )
                                     DropdownMenuItem(
-                                        text = { Text("Mark as unread") },
+                                        text = { Text(tr("Mark as unread")) },
                                         onClick = { showMore = false; vm.markSelectedSeen(false) },
                                     )
                                     DropdownMenuItem(
-                                        text = { Text("Star or unstar") },
+                                        text = { Text(tr("Star or unstar")) },
                                         onClick = { showMore = false; vm.starSelected() },
                                     )
                                     DropdownMenuItem(
-                                        text = { Text("Snooze…") },
+                                        text = { Text(tr("Snooze…")) },
                                         onClick = { showMore = false; showSnooze = true },
                                     )
                                     if (selectedAccounts.size == 1) {
                                         DropdownMenuItem(
-                                            text = { Text("Move to…") },
+                                            text = { Text(tr("Move to…")) },
                                             onClick = { showMore = false; showMove = true },
                                         )
                                     }
@@ -302,7 +303,7 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                                 TextField(
                                     value = state.query,
                                     onValueChange = vm::setQuery,
-                                    placeholder = { Text("Search sender, subject") },
+                                    placeholder = { Text(tr("Search sender, subject")) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                     keyboardActions = KeyboardActions(onSearch = { vm.submitSearch() }),
@@ -319,13 +320,13 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                                 IconButton(onClick = {
                                     searching = false
                                     if (state.query.isNotEmpty()) vm.clearSearch()
-                                }) { Icon(Icons.Default.Close, "Close search") }
+                                }) { Icon(Icons.Default.Close, tr("Close search")) }
                             },
                             actions = {
                                 FilterChip(
                                     selected = state.searchBody,
                                     onClick = { vm.setSearchBody(!state.searchBody) },
-                                    label = { Text("Body") },
+                                    label = { Text(tr("Body")) },
                                     modifier = Modifier.padding(end = 8.dp),
                                 )
                             },
@@ -335,11 +336,11 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                         title = { Text(title) },
                         navigationIcon = {
                             IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                                Icon(Icons.Default.Menu, "Folders")
+                                Icon(Icons.Default.Menu, tr("Folders"))
                             }
                         },
                         actions = {
-                            IconButton(onClick = { searching = true }) { Icon(Icons.Default.Search, "Search") }
+                            IconButton(onClick = { searching = true }) { Icon(Icons.Default.Search, tr("Search")) }
                         },
                     )
                 }
@@ -349,7 +350,7 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                     ExtendedFloatingActionButton(
                         onClick = vm::newMail,
                         icon = { Icon(Icons.Default.Edit, null) },
-                        text = { Text("Compose") },
+                        text = { Text(tr("Compose")) },
                     )
                 }
             },
@@ -366,9 +367,9 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                             label = {
                                 Text(
                                     when (f) {
-                                        MailFilter.ALL -> "All"
-                                        MailFilter.UNREAD -> "Unread"
-                                        MailFilter.FLAGGED -> "Starred"
+                                        MailFilter.ALL -> tr("All")
+                                        MailFilter.UNREAD -> tr("Unread")
+                                        MailFilter.FLAGGED -> tr("Starred")
                                     }
                                 )
                             },
@@ -384,7 +385,7 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Icon(Icons.Default.CloudOff, null, Modifier.size(16.dp))
-                            Text("Offline. Showing saved messages.", style = MaterialTheme.typography.bodySmall)
+                            Text(tr("Offline. Showing saved messages."), style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
@@ -404,8 +405,8 @@ fun MailboxScreen(state: UiState, vm: MailViewModel) {
                                 CircularProgressIndicator()
                             } else {
                                 Text(
-                                    if (state.query.isNotEmpty() || state.filter != MailFilter.ALL) "No matching messages"
-                                    else "This folder is empty",
+                                    if (state.query.isNotEmpty() || state.filter != MailFilter.ALL) tr("No matching messages")
+                                    else tr("This folder is empty"),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
@@ -564,7 +565,7 @@ private fun MailRowContent(
                 if (group.any { it.hasAttachment }) {
                     Icon(
                         Icons.Default.AttachFile,
-                        contentDescription = "Has attachment",
+                        contentDescription = tr("Has attachment"),
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -584,7 +585,7 @@ private fun MailRowContent(
         }) {
             Icon(
                 if (starred) Icons.Default.Star else Icons.Default.StarBorder,
-                contentDescription = if (starred) "Remove star" else "Add star",
+                contentDescription = if (starred) tr("Remove star") else tr("Add star"),
                 tint = if (starred) Color(0xFFF4B400) else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import android.app.Application
 import android.content.ContentValues
 import android.net.Uri
@@ -299,7 +300,7 @@ class MailViewModel(app: Application) : AndroidViewModel(app) {
     fun composeFromExternal(x: ExternalCompose) {
         val s = _state.value
         if (s.accounts.isEmpty()) {
-            toast("Sign in to an account first")
+            toast(tr("Sign in to an account first"))
             return
         }
         if (s.locked) {
@@ -427,7 +428,7 @@ class MailViewModel(app: Application) : AndroidViewModel(app) {
         op {
             var changed = 0
             for (a in accounts) changed += MailSync.applyRulesToInbox(ctx, a)
-            toast(if (changed == 0) "No messages matched your rules" else "Rules changed $changed message(s)")
+            toast(if (changed == 0) tr("No messages matched your rules") else "Rules changed $changed message(s)")
             reload()
         }
     }

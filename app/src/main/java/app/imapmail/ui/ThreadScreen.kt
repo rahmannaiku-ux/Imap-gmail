@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,10 +40,10 @@ fun ThreadScreen(state: UiState, vm: MailViewModel) {
             TopAppBar(
                 title = { Text(subject, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) }
                 },
                 actions = {
-                    IconButton(onClick = vm::summarizeThread) { Icon(Icons.Default.AutoAwesome, "Summarize conversation") }
+                    IconButton(onClick = vm::summarizeThread) { Icon(Icons.Default.AutoAwesome, tr("Summarize conversation")) }
                 },
             )
         },

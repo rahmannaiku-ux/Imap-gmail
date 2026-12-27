@@ -1,5 +1,6 @@
 package app.imapmail.ui
 
+import app.imapmail.data.tr
 import android.app.Application
 import android.content.ContentValues
 import android.net.Uri
@@ -132,11 +133,11 @@ internal suspend fun MailViewModel.commit(p: Pending) {
     if (failed) reload()
 }
 
-fun MailViewModel.deleteKeys(keys: List<MsgKey>) = startPending(PendKind.DELETE, keys, null, "Deleted")
+fun MailViewModel.deleteKeys(keys: List<MsgKey>) = startPending(PendKind.DELETE, keys, null, tr("Deleted"))
 
-fun MailViewModel.archiveKeys(keys: List<MsgKey>) = startPending(PendKind.ARCHIVE, keys, null, "Archived")
+fun MailViewModel.archiveKeys(keys: List<MsgKey>) = startPending(PendKind.ARCHIVE, keys, null, tr("Archived"))
 
-fun MailViewModel.moveKeys(keys: List<MsgKey>, dest: String) = startPending(PendKind.MOVE, keys, dest, "Moved")
+fun MailViewModel.moveKeys(keys: List<MsgKey>, dest: String) = startPending(PendKind.MOVE, keys, dest, tr("Moved"))
 
 fun MailViewModel.deleteSelected() = deleteKeys(selectedKeys())
 
